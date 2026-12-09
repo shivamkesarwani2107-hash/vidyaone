@@ -3,15 +3,17 @@ import { BrowserRouter } from "react-router-dom";
 import Header from "./layout/Header";
 import Footer from "./components/Footer";
 import AppRoutes from "./routes/AppRoutes";
-console.log("HEADER:", Header);
-console.log("FOOTER:", Footer);
-console.log("APP ROUTES:", AppRoutes);
+
 function App() {
   return (
     <BrowserRouter>
-      <Header />
-      <AppRoutes />
-      <Footer />
+      <div className="flex min-h-screen flex-col">
+        <Header />
+        <div className="flex-1">
+          <AppRoutes />
+        </div>
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }
