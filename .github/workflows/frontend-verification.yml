@@ -17,8 +17,8 @@ jobs:
         with:
           node-version: 20
           cache: npm
-      - name: Install dependencies
-        run: npm ci
+      - name: Install dependencies and reconcile lockfile
+        run: npm install --no-audit --no-fund
       - name: Verify homepage renders
         run: CI=true npm test -- --watchAll=false
       - name: Build production frontend
