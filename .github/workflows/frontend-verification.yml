@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   verify:
@@ -20,18 +20,8 @@ jobs:
         with:
           node-version: 20
           cache: npm
-      - name: Install dependencies and reconcile lockfile
-        run: npm install --no-audit --no-fund
-      - name: Save reconciled lockfile
-        if: github.event_name == 'push'
-        run: |
-          if ! git diff --quiet -- package-lock.json; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json
-            git commit -m "chore: sync package lock [skip ci]"
-            git push
-          fi
+      - name: Install locked dependencies
+        run: npm ci
       - name: Verify homepage renders
         run: CI=true npm test -- --watchAll=false
       - name: Build production frontend
