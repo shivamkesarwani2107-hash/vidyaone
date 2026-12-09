@@ -11,6 +11,7 @@ import Results from "../frontend/Results";
 
 import Signup from "../frontend/Signup";
 import Login from "../frontend/Login";
+import JoinNow from "../frontend/JoinNow";
 
 import Enrollment from "../frontend/Enrollment";
 import Payment from "../frontend/Payment";
@@ -38,6 +39,7 @@ function AppRoutes() {
       {/* Authentication */}
       <Route path="/signup" element={<Signup />} />
       <Route path="/login" element={<Login />} />
+      <Route path="/join-now" element={<JoinNow />} />
 
       {/* Enrollment */}
       <Route
