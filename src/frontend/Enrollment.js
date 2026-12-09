@@ -1,14 +1,13 @@
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import Loading from "../components/Loading";
+import { getCourseBySlug } from "../courses";
 
 function Enrollment() {
   const { slug } = useParams();
   const navigate = useNavigate();
 
-  const [course, setCourse] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const course = getCourseBySlug(slug);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -21,33 +20,6 @@ function Enrollment() {
     email: savedUser.email || "",
     phone: savedUser.phone || "",
   });
-
-  useEffect(() => {
-    const fetchCourse = async () => {
-      try {
-        setLoading(true);
-        setError("");
-
-        const response = await fetch(
-          `${process.env.REACT_APP_API_URL}/courses/${slug}`
-        );
-
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-          throw new Error(data.message || "Course not found.");
-        }
-
-        setCourse(data.course);
-      } catch (err) {
-        setError(err.message || "Unable to load course.");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCourse();
-  }, [slug]);
 
   const handleChange = (e) => {
     setFormData({
@@ -112,12 +84,16 @@ function Enrollment() {
     }
   };
 
-  if (loading) {
-    return <Loading message="Loading course details..." />;
+  if (!course) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-20 text-center">
+        <h1 className="text-2xl font-bold text-gray-900">Course not found</h1>
+        <p className="mt-3 text-gray-500">Please return to the course catalogue and choose a valid course.</p>
+      </div>
+    );
   }
 
-  if (error && !course) {
-    return (
+  return (
       <div className="mx-auto max-w-3xl px-4 py-20 text-center">
         <p className="text-red-600">{error}</p>
       </div>
