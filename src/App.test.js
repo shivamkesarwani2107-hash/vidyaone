@@ -1,11 +1,13 @@
 import { render, screen } from "@testing-library/react";
 import App from "./App";
 
-test("renders the VidyaOne home page", () => {
+test("renders the VidyaOne homepage and primary course action", () => {
   render(<App />);
 
   expect(
-    screen.getByRole("heading", { name: /learn today\. lead tomorrow\./i })
+    screen.getByRole("heading", {
+      name: /make your next big achievement happen here\./i,
+    })
   ).toBeInTheDocument();
 
   expect(
