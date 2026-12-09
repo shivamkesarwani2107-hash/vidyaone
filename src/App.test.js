@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import App from "./App";
 
-test("renders the VidyaOne homepage and primary course action", () => {
+test("renders the VidyaOne homepage and primary course actions", () => {
   render(<App />);
 
   expect(
@@ -11,6 +11,6 @@ test("renders the VidyaOne homepage and primary course action", () => {
   ).toBeInTheDocument();
 
   expect(
-    screen.getByRole("link", { name: /explore courses/i })
-  ).toBeInTheDocument();
+    screen.getAllByRole("link", { name: /explore courses/i }).length
+  ).toBeGreaterThan(0);
 });
