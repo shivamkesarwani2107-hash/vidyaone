@@ -1,8 +1,14 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+test("renders the VidyaOne home page", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(
+    screen.getByRole("heading", { name: /learn today\. lead tomorrow\./i })
+  ).toBeInTheDocument();
+
+  expect(
+    screen.getByRole("link", { name: /explore courses/i })
+  ).toBeInTheDocument();
 });
