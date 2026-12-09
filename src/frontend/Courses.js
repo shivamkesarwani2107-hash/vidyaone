@@ -1,39 +1,11 @@
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { toast } from "react-toastify";
+import { getAllCourses } from "../courses";
 
 function Courses() {
-  const [courses, setCourses] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const courses = getAllCourses();
   const [search, setSearch] = useState("");
-
-  const fetchCourses = async () => {
-    try {
-      setLoading(true);
-
-      const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/courses`
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to fetch courses");
-      }
-
-      setCourses(data.courses || []);
-    } catch (error) {
-      console.error("Fetch Courses Error:", error);
-      toast.error(error.message || "Something went wrong");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchCourses();
-  }, []);
 
   const filteredCourses = courses.filter((course) => {
     const searchText = search.toLowerCase();
@@ -111,29 +83,12 @@ function Courses() {
             </p>
           </div>
 
-          {!loading && (
-            <p className="text-sm text-slate-500">
-              {filteredCourses.length} courses available
-            </p>
-          )}
+          <p className="text-sm text-slate-500">
+            {filteredCourses.length} courses available
+          </p>
         </div>
 
-        {loading ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((item) => (
-              <div
-                key={item}
-                className="bg-white rounded-2xl border p-6 animate-pulse"
-              >
-                <div className="h-12 w-12 bg-slate-200 rounded-xl" />
-                <div className="h-5 bg-slate-200 rounded mt-6 w-3/4" />
-                <div className="h-4 bg-slate-200 rounded mt-4 w-full" />
-                <div className="h-4 bg-slate-200 rounded mt-2 w-2/3" />
-                <div className="h-10 bg-slate-200 rounded mt-7" />
-              </div>
-            ))}
-          </div>
-        ) : filteredCourses.length === 0 ? (
+        {filteredCourses.length === 0 ? (
           <div className="bg-white border rounded-2xl py-16 px-5 text-center">
             <div className="text-5xl">📚</div>
 
