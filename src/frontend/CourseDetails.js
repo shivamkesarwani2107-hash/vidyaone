@@ -1,55 +1,11 @@
 
-import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { toast } from "react-toastify";
+import { getCourseBySlug } from "../courses";
 
 function CourseDetails() {
   const { slug } = useParams();
 
-  const [course, setCourse] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  const fetchCourseDetails = useCallback(async () => {
-    try {
-      setLoading(true);
-
-      const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/courses/${slug}`
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Course not found");
-      }
-
-      setCourse(data.course);
-    } catch (error) {
-      console.error("Course Details Error:", error);
-      setCourse(null);
-      toast.error(error.message || "Unable to load course");
-    } finally {
-      setLoading(false);
-    }
-  }, [slug]);
-
-  useEffect(() => {
-    fetchCourseDetails();
-  }, [fetchCourseDetails]);
-
-  if (loading) {
-    return (
-      <main className="min-h-screen flex items-center justify-center px-5">
-        <div className="text-center">
-          <div className="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
-
-          <p className="text-slate-600 mt-4">
-            Loading course details...
-          </p>
-        </div>
-      </main>
-    );
-  }
+  const course = getCourseBySlug(slug);
 
   if (!course) {
     return (
