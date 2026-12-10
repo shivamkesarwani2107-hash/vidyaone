@@ -6,7 +6,8 @@ function CourseDetails() {
   const { slug } = useParams();
   const { data, loading, error, reload } = useApiResource("/courses/" + encodeURIComponent(slug || ""));
   const course = data?.course;
-  const hasCourseFee = Number(course?.price) > 0;
+  const coursePrice = Number(course?.price);
+  const hasCourseFee = Number.isFinite(coursePrice) && coursePrice > 0;
 
   if (loading) return <Loading message="Loading course details..." />;
 
@@ -116,7 +117,7 @@ function CourseDetails() {
                 <div className="flex justify-between gap-3 text-sm"><span className="text-slate-500">Course</span><span className="text-right font-semibold text-slate-800">{course.title}</span></div>
                 <div className="flex justify-between gap-3 text-sm"><span className="text-slate-500">Duration</span><span className="font-semibold text-slate-800">{course.duration || "TBA"}</span></div>
                 <div className="flex justify-between gap-3 text-sm"><span className="text-slate-500">Mode</span><span className="font-semibold text-slate-800">{course.mode || "Online"}</span></div>
-                <div className="flex justify-between gap-3 text-sm"><span className="text-slate-500">Course fee</span><span className="font-semibold text-slate-800">{Number.isFinite(course.price) && course.price > 0 ? "₹" + course.price.toLocaleString("en-IN") : "To be announced"}</span></div>
+                <div className="flex justify-between gap-3 text-sm"><span className="text-slate-500">Course fee</span><span className="font-semibold text-slate-800">{hasCourseFee ? "₹" + coursePrice.toLocaleString("en-IN") : "To be announced"}</span></div>
               </div>
               {hasCourseFee ? (
                 <Link to={"/enrollment/" + course.slug} className="mt-7 block w-full rounded-xl bg-indigo-600 py-3.5 text-center font-bold text-white transition hover:bg-indigo-700">Enroll Now</Link>
