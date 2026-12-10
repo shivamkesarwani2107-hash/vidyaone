@@ -12,7 +12,7 @@ const navItems = [
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const location = useLocation();
+  const { key: locationKey } = useLocation();
   const navigate = useNavigate();
 
   // Reading the token during render keeps the header in sync when login/logout
@@ -34,7 +34,7 @@ function Header() {
     }`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 shadow-sm shadow-slate-900/[0.03] backdrop-blur">
+    <header data-route-key={locationKey} className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 shadow-sm shadow-slate-900/[0.03] backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-10">
         <Link to="/" onClick={closeMenu} className="flex items-center gap-3">
           <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-600 text-lg font-black text-white shadow-lg shadow-indigo-600/20">V</span>
