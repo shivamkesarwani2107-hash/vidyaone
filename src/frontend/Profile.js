@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import Loading from "../components/Loading";
+import { apiRequest } from "../api/client";
 
 function Profile() {
   const [formData, setFormData] = useState({
@@ -18,26 +19,11 @@ function Profile() {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const token = localStorage.getItem("vidyaoneToken");
-
-        if (!token) {
+        if (!localStorage.getItem("vidyaoneToken")) {
           throw new Error("Please login to view your profile.");
         }
 
-        const response = await fetch(
-          `${process.env.REACT_APP_API_URL}/profile`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-          throw new Error(data.message || "Unable to load profile.");
-        }
+        const data = await apiRequest("/profile", { auth: true });
 
         const user = data.user;
 
@@ -73,28 +59,14 @@ function Profile() {
     try {
       setSaving(true);
 
-      const token = localStorage.getItem("vidyaoneToken");
-
-      const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/profile`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            name: formData.name,
-            phone: formData.phone,
-          }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to update profile.");
-      }
+      const data = await apiRequest("/profile", {
+        method: "PUT",
+        auth: true,
+        body: {
+          name: formData.name.trim(),
+          phone: formData.phone.trim(),
+        },
+      });
 
       const updatedUser = data.user || formData;
 
