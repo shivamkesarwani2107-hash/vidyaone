@@ -19,6 +19,8 @@ function Enrollment() {
     savedUser = {};
   }
 
+  const hasCourseFee = Number(course?.price) > 0;
+
   const [formData, setFormData] = useState({
     studentName: savedUser.name || "",
     email: savedUser.email || "",
@@ -55,6 +57,11 @@ function Enrollment() {
 
     if (!localStorage.getItem("vidyaoneToken")) {
       navigate("/login", { state: { redirectTo: "/enrollment/" + slug } });
+      return;
+    }
+
+    if (!hasCourseFee) {
+      setError("This course fee has not been configured yet. Please contact VidyaOne.");
       return;
     }
 
@@ -112,7 +119,7 @@ function Enrollment() {
           <div className="mt-8 space-y-4">
             <div className="rounded-xl bg-white/10 p-4"><p className="text-sm text-blue-200">Duration</p><p className="mt-1 font-semibold">{course.duration || "As per batch"}</p></div>
             <div className="rounded-xl bg-white/10 p-4"><p className="text-sm text-blue-200">Mode</p><p className="mt-1 font-semibold">{course.mode || "Online"}</p></div>
-            <div className="rounded-xl bg-white/10 p-4"><p className="text-sm text-blue-200">Course fee</p><p className="mt-1 font-semibold">{Number.isFinite(course.price) && course.price > 0 ? "₹" + course.price.toLocaleString("en-IN") : "Not configured"}</p></div>
+            <div className="rounded-xl bg-white/10 p-4"><p className="text-sm text-blue-200">Course fee</p><p className="mt-1 font-semibold">{hasCourseFee ? "₹" + Number(course.price).toLocaleString("en-IN") : "Fee to be announced"}</p></div>
           </div>
           <p className="mt-8 text-sm text-blue-200">The final course fee is verified by the server.</p>
         </div>
@@ -135,11 +142,15 @@ function Enrollment() {
               <label htmlFor="studentPhone" className="mb-2 block text-sm font-medium text-gray-700">Mobile Number</label>
               <input id="studentPhone" type="tel" name="phone" value={formData.phone} onChange={handleChange} minLength={7} maxLength={20} required className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-600" />
             </div>
-            <button type="submit" disabled={submitting} className="w-full rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60">
-              {submitting ? "Creating secure order..." : "Continue to Payment →"}
+            <button type="submit" disabled={submitting || !hasCourseFee} className="w-full rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60">
+              {submitting ? "Creating secure order..." : hasCourseFee ? "Continue to Payment →" : "Course fee not configured"}
             </button>
           </form>
-          <p className="mt-5 text-center text-xs text-gray-500">Your enrollment will activate only after successful payment verification.</p>
+          <p className="mt-5 text-center text-xs text-gray-500">
+            {hasCourseFee
+              ? "The payment page opens only after the server confirms the fee and creates your secure payment order."
+              : "Payment is temporarily unavailable because this course does not have a fee configured yet."}
+          </p>
         </div>
       </div>
     </div>

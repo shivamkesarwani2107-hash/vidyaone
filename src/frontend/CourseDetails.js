@@ -6,6 +6,7 @@ function CourseDetails() {
   const { slug } = useParams();
   const { data, loading, error, reload } = useApiResource("/courses/" + encodeURIComponent(slug || ""));
   const course = data?.course;
+  const hasCourseFee = Number(course?.price) > 0;
 
   if (loading) return <Loading message="Loading course details..." />;
 
@@ -37,8 +38,13 @@ function CourseDetails() {
               <span className="rounded-lg bg-white/10 px-4 py-2 text-sm">🕒 {course.duration || "Duration TBA"}</span>
               <span className="rounded-lg bg-white/10 px-4 py-2 text-sm">📖 {course.level || "All levels"}</span>
               <span className="rounded-lg bg-white/10 px-4 py-2 text-sm">💻 {course.mode || "Online"}</span>
+              <span className="rounded-lg bg-white/10 px-4 py-2 text-sm">💰 {hasCourseFee ? "₹" + Number(course.price).toLocaleString("en-IN") : "Fee to be announced"}</span>
             </div>
-            <Link to={"/enrollment/" + course.slug} className="mt-9 inline-block rounded-xl bg-white px-7 py-3.5 font-bold text-indigo-700 transition hover:bg-indigo-50">Enroll in This Course →</Link>
+            {hasCourseFee ? (
+              <Link to={"/enrollment/" + course.slug} className="mt-9 inline-block rounded-xl bg-white px-7 py-3.5 font-bold text-indigo-700 transition hover:bg-indigo-50">Enroll in This Course →</Link>
+            ) : (
+              <p className="mt-9 inline-block rounded-xl bg-white/10 px-7 py-3.5 text-sm font-semibold text-white">Enrollment opens when the course fee is configured.</p>
+            )}
           </div>
         </div>
       </section>
@@ -112,8 +118,12 @@ function CourseDetails() {
                 <div className="flex justify-between gap-3 text-sm"><span className="text-slate-500">Mode</span><span className="font-semibold text-slate-800">{course.mode || "Online"}</span></div>
                 <div className="flex justify-between gap-3 text-sm"><span className="text-slate-500">Course fee</span><span className="font-semibold text-slate-800">{Number.isFinite(course.price) && course.price > 0 ? "₹" + course.price.toLocaleString("en-IN") : "To be announced"}</span></div>
               </div>
-              <Link to={"/enrollment/" + course.slug} className="mt-7 block w-full rounded-xl bg-indigo-600 py-3.5 text-center font-bold text-white transition hover:bg-indigo-700">Enroll Now</Link>
-              <p className="mt-4 text-center text-xs text-slate-400">Payment is available after the institute configures the course fee.</p>
+              {hasCourseFee ? (
+                <Link to={"/enrollment/" + course.slug} className="mt-7 block w-full rounded-xl bg-indigo-600 py-3.5 text-center font-bold text-white transition hover:bg-indigo-700">Enroll Now</Link>
+              ) : (
+                <button type="button" disabled className="mt-7 block w-full cursor-not-allowed rounded-xl bg-slate-300 py-3.5 text-center font-bold text-slate-600">Fee not configured</button>
+              )}
+              <p className="mt-4 text-center text-xs text-slate-400">{hasCourseFee ? "The server confirms the final fee before creating a payment order." : "Online payment will be enabled after the institute sets this course fee."}</p>
             </div>
           </aside>
         </div>

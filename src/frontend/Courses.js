@@ -78,6 +78,12 @@ function Courses() {
                   <div className="mt-6 grid grid-cols-2 gap-3">
                     <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-400">Duration</p><p className="mt-1 text-sm font-semibold text-slate-800">{course.duration || "To be announced"}</p></div>
                     <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-400">Learning mode</p><p className="mt-1 text-sm font-semibold text-slate-800">{course.mode || "To be announced"}</p></div>
+                    <div className="col-span-2 rounded-lg bg-indigo-50 p-3">
+                      <p className="text-xs text-indigo-500">Course fee</p>
+                      <p className="mt-1 text-lg font-extrabold text-indigo-900">
+                        {Number(course.price) > 0 ? "₹" + Number(course.price).toLocaleString("en-IN") : "Fee to be announced"}
+                      </p>
+                    </div>
                   </div>
                   {course.highlights?.length > 0 && (
                     <div className="mt-6">
