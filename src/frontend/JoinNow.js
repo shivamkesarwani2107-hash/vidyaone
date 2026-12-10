@@ -27,7 +27,7 @@ function JoinNow() {
       return toast.warning("Passwords do not match");
     }
 
-    if (form.password.length < 6) {
+    if (form.password.length < 8) {
       return toast.warning("Password must be at least 6 characters");
     }
 
@@ -108,6 +108,7 @@ function JoinNow() {
           <input
             name="password"
             type="password"
+            minLength={8}
             placeholder="Create Password"
             value={form.password}
             onChange={handleChange}
@@ -118,6 +119,7 @@ function JoinNow() {
           <input
             name="confirmPassword"
             type="password"
+            minLength={8}
             placeholder="Confirm Password"
             value={form.confirmPassword}
             onChange={handleChange}

@@ -32,8 +32,8 @@ function Signup() {
       return;
     }
 
-    if (formData.password.length < 6) {
-      setError("Password must be at least 6 characters.");
+    if (formData.password.length < 8) {
+      setError("Password must be at least 8 characters.");
       return;
     }
 
@@ -148,7 +148,7 @@ function Signup() {
               value={formData.password}
               onChange={handleChange}
               placeholder="Create password"
-              minLength={6}
+              minLength={8}
               required
               className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-600"
             />

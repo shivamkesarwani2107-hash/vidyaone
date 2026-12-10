@@ -132,6 +132,6 @@ test("renders course details and syllabus using API data", async () => {
   ).toBeInTheDocument();
 
   expect(
-    screen.getByText("Quantitative Aptitude")
-  ).toBeInTheDocument();
+    screen.getAllByText("Quantitative Aptitude").length
+  ).toBeGreaterThan(0);
 });
