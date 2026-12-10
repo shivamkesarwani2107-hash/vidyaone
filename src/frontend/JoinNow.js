@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { apiRequest } from "../api/client";
 
 function JoinNow() {
   const navigate = useNavigate();
@@ -34,25 +35,15 @@ function JoinNow() {
     try {
       setLoading(true);
 
-      const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/signup`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: form.name,
-            email: form.email,
-            phone: form.phone,
-            password: form.password,
-          }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        return toast.error(data.message || "Signup failed");
-      }
+      const data = await apiRequest("/signup", {
+        method: "POST",
+        body: {
+          name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          password: form.password,
+        },
+      });
 
       toast.success(data.message);
       navigate("/login");
