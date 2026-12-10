@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { apiRequest } from "../api/client";
 
 function Login() {
   const navigate = useNavigate();
@@ -28,22 +29,13 @@ function Login() {
     try {
       setLoading(true);
 
-      const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/login`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || data.success === false) {
-        throw new Error(data.message || "Invalid email or password.");
-      }
+      const data = await apiRequest("/login", {
+        method: "POST",
+        body: {
+          email: formData.email.trim(),
+          password: formData.password,
+        },
+      });
 
       if (!data.token) {
         throw new Error("Login response did not contain an authentication token.");
