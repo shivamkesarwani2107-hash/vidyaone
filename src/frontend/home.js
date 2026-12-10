@@ -120,6 +120,12 @@ function Home() {
                   <p className="mt-6 text-xs font-bold uppercase tracking-wider text-indigo-600">{course.category}</p>
                   <h3 className="mt-2 text-lg font-extrabold text-slate-900">{course.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-500">{course.tagline || course.description}</p>
+                  <div className="mt-5 flex items-center justify-between gap-3 rounded-xl bg-indigo-50 px-4 py-3">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-indigo-500">Course fee</span>
+                    <span className="text-lg font-extrabold text-indigo-900">
+                      {Number(course.price) > 0 ? "₹" + Number(course.price).toLocaleString("en-IN") : "Fee to be announced"}
+                    </span>
+                  </div>
                   <p className="mt-6 text-sm font-bold text-indigo-700 group-hover:text-indigo-900">View course →</p>
                 </Link>
               ))}
