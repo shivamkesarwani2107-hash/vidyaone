@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Loading from "../components/Loading";
+import { apiRequest } from "../api/client";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -14,9 +15,7 @@ function Dashboard() {
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
-        const token = localStorage.getItem("vidyaoneToken");
-
-        if (!token) {
+        if (!localStorage.getItem("vidyaoneToken")) {
           navigate("/login", {
             state: { redirectTo: "/dashboard" },
             replace: true,
@@ -24,34 +23,10 @@ function Dashboard() {
           return;
         }
 
-        const headers = {
-          Authorization: `Bearer ${token}`,
-        };
-
-        const [profileResponse, enrollmentResponse] = await Promise.all([
-          fetch(`${process.env.REACT_APP_API_URL}/profile`, {
-            headers,
-          }),
-          fetch(
-            `${process.env.REACT_APP_API_URL}/enrollment/my-enrollments`,
-            { headers }
-          ),
+        const [profileData, enrollmentData] = await Promise.all([
+          apiRequest("/profile", { auth: true }),
+          apiRequest("/enrollment/my-enrollments", { auth: true }),
         ]);
-
-        const profileData = await profileResponse.json();
-        const enrollmentData = await enrollmentResponse.json();
-
-        if (!profileResponse.ok || !profileData.success) {
-          throw new Error(
-            profileData.message || "Unable to load profile."
-          );
-        }
-
-        if (!enrollmentResponse.ok || !enrollmentData.success) {
-          throw new Error(
-            enrollmentData.message || "Unable to load enrollments."
-          );
-        }
 
         setUser(profileData.user);
         setEnrollments(enrollmentData.enrollments || []);
