@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useLocation, useNavigate } from "react-router-dom";
 
 const navItems = [
   { label: "Home", to: "/" },
@@ -12,8 +12,21 @@ const navItems = [
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Reading the token during render keeps the header in sync when login/logout
+  // navigates to another route in the same tab.
+  const isLoggedIn = Boolean(localStorage.getItem("vidyaoneToken"));
 
   const closeMenu = () => setMenuOpen(false);
+
+  const handleLogout = () => {
+    localStorage.removeItem("vidyaoneToken");
+    localStorage.removeItem("vidyaoneUser");
+    closeMenu();
+    navigate("/", { replace: true, state: { loggedOut: true } });
+  };
 
   const navClass = ({ isActive }) =>
     `text-sm font-semibold transition-colors ${
@@ -40,8 +53,33 @@ function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <NavLink to="/login" className="rounded-xl px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-100">Log in</NavLink>
-          <Link to="/join-now" className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700">Join now <span aria-hidden="true">↗</span></Link>
+          {isLoggedIn ? (
+            <>
+              <NavLink
+                to="/profile"
+                className={({ isActive }) =>
+                  `rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+                    isActive
+                      ? "bg-indigo-50 text-indigo-700"
+                      : "text-slate-700 hover:bg-slate-100"
+                  }`}
+              >
+                My Profile
+              </NavLink>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-rose-600"
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login" className="rounded-xl px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-100">Log in</NavLink>
+              <Link to="/join-now" className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700">Join now <span aria-hidden="true">↗</span></Link>
+            </>
+          )}
         </div>
 
         <button
@@ -62,14 +100,23 @@ function Header() {
               <NavLink key={item.to} to={item.to} onClick={closeMenu} className={({ isActive }) =>
                 `rounded-lg px-3 py-3 text-sm font-bold ${
                   isActive ? "bg-indigo-50 text-indigo-700" : "text-slate-700 hover:bg-slate-50"
-                }`
-              }>
+                }`}
+              >
                 {item.label}
               </NavLink>
             ))}
             <div className="mt-2 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
-              <Link to="/login" onClick={closeMenu} className="rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-bold text-slate-700">Log in</Link>
-              <Link to="/join-now" onClick={closeMenu} className="rounded-xl bg-indigo-600 px-4 py-3 text-center text-sm font-bold text-white">Join now</Link>
+              {isLoggedIn ? (
+                <>
+                  <Link to="/profile" onClick={closeMenu} className="rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-bold text-slate-700">My Profile</Link>
+                  <button type="button" onClick={handleLogout} className="rounded-xl bg-slate-900 px-4 py-3 text-center text-sm font-bold text-white hover:bg-rose-600">Logout</button>
+                </>
+              ) : (
+                <>
+                  <Link to="/login" onClick={closeMenu} className="rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-bold text-slate-700">Log in</Link>
+                  <Link to="/join-now" onClick={closeMenu} className="rounded-xl bg-indigo-600 px-4 py-3 text-center text-sm font-bold text-white">Join now</Link>
+                </>
+              )}
             </div>
           </nav>
         </div>
