@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { apiRequest } from "../api/client";
 
 function Signup() {
   const navigate = useNavigate();
@@ -40,27 +41,15 @@ function Signup() {
     try {
       setLoading(true);
 
-      const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/signup`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            name: formData.name,
-            email: formData.email,
-            phone: formData.phone,
-            password: formData.password,
-          }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || data.success === false) {
-        throw new Error(data.message || "Signup failed.");
-      }
+      await apiRequest("/signup", {
+        method: "POST",
+        body: {
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          password: formData.password,
+        },
+      });
 
       alert("Account created successfully! Please login.");
 
