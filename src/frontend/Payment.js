@@ -8,6 +8,11 @@ function Payment() {
 
   const { order, enrollmentId, razorpayKey, course, student } =
     location.state || {};
+  const expectedAmountPaise = Math.round(Number(course?.price) * 100);
+  const hasMatchingAmount =
+    Number.isSafeInteger(expectedAmountPaise) &&
+    expectedAmountPaise > 0 &&
+    Number(order?.amount) === expectedAmountPaise;
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -45,6 +50,11 @@ function Payment() {
 
   const handlePayment = async () => {
     setError("");
+
+    if (!hasMatchingAmount) {
+      setError("Course fee and payment order do not match. Please start enrollment again.");
+      return;
+    }
 
     if (!order?.id || !enrollmentId || !razorpayKey) {
       setError("Payment details are missing. Please start enrollment again.");
@@ -173,14 +183,16 @@ function Payment() {
           <p className="text-sm text-gray-500">Selected Course</p>
           <h2 className="mt-1 text-xl font-bold text-gray-900">{course.title}</h2>
           <div className="mt-5 flex items-center justify-between border-t border-gray-200 pt-4">
-            <span className="font-medium text-gray-600">Amount to Pay</span>
+            <span className="font-medium text-gray-600">Course Fee</span>
             <span className="text-2xl font-bold text-blue-800">₹{(order.amount / 100).toLocaleString("en-IN")}</span>
           </div>
         </div>
 
+        {!hasMatchingAmount && <div role="alert" className="mt-5 rounded-lg bg-amber-50 p-4 text-sm text-amber-800">The amount in this payment order does not match the course fee. Please return to the course and start enrollment again.</div>}
+
         {error && <div role="alert" className="mt-5 rounded-lg bg-red-50 p-4 text-sm text-red-600">{error}</div>}
 
-        <button onClick={handlePayment} disabled={loading} className="mt-7 w-full rounded-xl bg-blue-700 px-5 py-4 font-bold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60">
+        <button onClick={handlePayment} disabled={loading || !hasMatchingAmount} className="mt-7 w-full rounded-xl bg-blue-700 px-5 py-4 font-bold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60">
           {loading ? "Processing..." : "Pay Securely →"}
         </button>
 
