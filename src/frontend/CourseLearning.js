@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Loading from "../components/Loading";
+import { apiRequest } from "../api/client";
 
 function CourseLearning() {
   const { enrollmentId } = useParams();
@@ -19,24 +20,10 @@ function CourseLearning() {
   useEffect(() => {
     const fetchCourseContent = async () => {
       try {
-        const token = localStorage.getItem("vidyaoneToken");
-
-        const response = await fetch(
-          `${process.env.REACT_APP_API_URL}/enrollment/${enrollmentId}/content`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
+        const data = await apiRequest(
+          "/enrollment/" + encodeURIComponent(enrollmentId) + "/content",
+          { auth: true }
         );
-
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-          throw new Error(
-            data.message || "Unable to load course content."
-          );
-        }
 
         setCourse(data.course);
         setMaterials(data.materials || []);
@@ -63,28 +50,14 @@ function CourseLearning() {
       setAiError("");
       setAnswer("");
 
-      const token = localStorage.getItem("vidyaoneToken");
-
-      const response = await fetch(
-        `${process.env.REACT_APP_API_URL}/ai/ask`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            enrollmentId,
-            question: question.trim(),
-          }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "AI assistant is unavailable.");
-      }
+      const data = await apiRequest("/ai/ask", {
+        method: "POST",
+        auth: true,
+        body: {
+          enrollmentId,
+          question: question.trim(),
+        },
+      });
 
       setAnswer(data.answer || "No answer was returned.");
     } catch (err) {
