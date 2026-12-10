@@ -49,14 +49,17 @@ export async function apiRequest(path, options = {}) {
   }
 
   let data;
+  const responseText = await response.text();
 
   try {
-    data = await response.json();
+    data = responseText ? JSON.parse(responseText) : {};
   } catch {
-    throw new ApiError(
-      "The server returned an invalid response.",
-      response.status
-    );
+    const contentType = response.headers.get("content-type") || "";
+    const message = contentType.includes("text/html")
+      ? "The API returned an HTML page instead of JSON. Check that REACT_APP_API_URL points to http://localhost:5000/api and that the VidyaOne backend is running."
+      : "The server returned an invalid response. Please check the backend logs.";
+
+    throw new ApiError(message, response.status);
   }
 
   if (!response.ok || data.success === false) {
