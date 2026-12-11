@@ -114,7 +114,7 @@ function Faculty() {
   const [search, setSearch] = useState("");
   const [selectedSubject, setSelectedSubject] = useState("All subjects");
 
-  const faculty = data?.faculty || [];
+  const faculty = useMemo(() => data?.faculty || [], [data?.faculty]);
 
   const subjects = useMemo(() => {
     const allSubjects = faculty.flatMap((person) =>
