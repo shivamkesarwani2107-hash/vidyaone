@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../api/client";
 
@@ -19,11 +19,6 @@ function AiTutor() {
   const [asking, setAsking] = useState(false);
   const [error, setError] = useState("");
   const bottomRef = useRef(null);
-
-  const history = useMemo(
-    () => messages.slice(-12).map(({ role, content }) => ({ role, content })),
-    [messages]
-  );
 
   const sendQuestion = async (value = question) => {
     const text = value.trim();
