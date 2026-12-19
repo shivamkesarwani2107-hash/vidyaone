@@ -57,17 +57,17 @@ function Dashboard() {
 
   return (
     <div className="min-h-screen bg-[#f7f9ff]">
-      <section className="relative overflow-hidden bg-gradient-to-r from-indigo-700 via-violet-700 to-blue-700 px-4 py-10 text-white">
-        <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
+      <section className="relative overflow-hidden border-b border-indigo-100 bg-white px-4 py-10 text-slate-900">
+        <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-indigo-100/70 blur-3xl" />
         <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-semibold text-indigo-100">YOUR LEARNING SPACE</p>
+            <p className="text-sm font-extrabold tracking-wide text-indigo-600">YOUR LEARNING SPACE</p>
             <h1 className="mt-2 text-3xl font-extrabold">Hello, {user?.name || "Student"} 👋</h1>
-            <p className="mt-2 text-indigo-100">Keep learning. Every question takes you one step forward.</p>
+            <p className="mt-2 text-slate-600">Keep learning. Every question takes you one step forward.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link to="/ai-tutor" className="rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-indigo-700 shadow-lg transition hover:-translate-y-0.5 hover:bg-indigo-50">✨ Ask VidyaOne AI</Link>
-            <button onClick={handleLogout} className="rounded-xl border border-white/40 px-5 py-3 text-sm font-semibold transition hover:bg-white/10">Logout</button>
+            <Link to="/ai-tutor" className="rounded-xl bg-indigo-600 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-indigo-700">✨ Ask VidyaOne AI</Link>
+            <button onClick={handleLogout} className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Logout</button>
           </div>
         </div>
       </section>
