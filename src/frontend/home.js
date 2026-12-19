@@ -25,41 +25,41 @@ function Home() {
 
   return (
     <main className="overflow-hidden bg-white">
-      <section className="relative isolate bg-slate-950 text-white">
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-sky-50 text-slate-900">
         <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-          <div className="absolute -right-32 -top-40 h-[34rem] w-[34rem] rounded-full bg-indigo-600/30 blur-3xl" />
-          <div className="absolute -bottom-56 left-1/3 h-[30rem] w-[30rem] rounded-full bg-cyan-500/10 blur-3xl" />
-          <div className="absolute inset-0 opacity-[0.08]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.28) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.28) 1px, transparent 1px)", backgroundSize: "48px 48px" }} />
+          <div className="absolute -right-32 -top-40 h-[34rem] w-[34rem] rounded-full bg-indigo-200/60 blur-3xl" />
+          <div className="absolute -bottom-56 left-1/3 h-[30rem] w-[30rem] rounded-full bg-sky-200/50 blur-3xl" />
+          <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: "linear-gradient(rgba(79,70,229,.25) 1px, transparent 1px), linear-gradient(90deg, rgba(79,70,229,.25) 1px, transparent 1px)", backgroundSize: "48px 48px" }} />
         </div>
 
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.04fr_.96fr] lg:px-10 lg:py-24">
           <div className="max-w-2xl">
-            <p className="inline-flex rounded-full border border-indigo-300/25 bg-white/5 px-4 py-2 text-xs font-semibold tracking-[0.16em] text-indigo-200">
+            <p className="inline-flex rounded-full border border-indigo-200 bg-white/80 px-4 py-2 text-xs font-bold tracking-[0.16em] text-indigo-700">
               {page.eyebrow || "VIDYAONE LEARNING"}
             </p>
-            <h1 className="mt-7 text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-7 text-4xl font-extrabold leading-[1.12] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
               {page.title || "Prepare with purpose. Learn with clarity."}
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
               {page.description || "Explore exam-focused courses and plan your learning journey."}
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link to="/courses" className="inline-flex items-center justify-center gap-3 rounded-xl bg-indigo-500 px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-indigo-400">
                 {page.primaryActionLabel || "Explore courses"} <span aria-hidden="true">→</span>
               </Link>
-              <Link to="/about" className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-6 py-4 text-sm font-bold text-white transition hover:bg-white/10">
+              <Link to="/about" className="inline-flex items-center justify-center rounded-xl border border-indigo-200 bg-white px-6 py-4 text-sm font-bold text-indigo-700 transition hover:bg-indigo-50">
                 {page.secondaryActionLabel || "Discover VidyaOne"}
               </Link>
             </div>
-            <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-white/10 pt-7 text-sm text-slate-300">
+            <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-indigo-100 pt-7 text-sm text-slate-600">
               <span>✓ Goal-focused learning</span>
               <span>✓ Organised study resources</span>
             </div>
           </div>
 
           <div className="relative mx-auto w-full max-w-xl">
-            <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-indigo-500/25 to-cyan-300/10 blur-2xl" />
-            <div className="relative rounded-[1.7rem] border border-white/15 bg-white/[0.08] p-3 shadow-2xl backdrop-blur-xl sm:p-5">
+            <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-indigo-300/50 to-cyan-200/40 blur-2xl" />
+            <div className="relative rounded-[1.7rem] border border-white bg-white/70 p-3 shadow-xl backdrop-blur-xl sm:p-5">
               <div className="rounded-[1.25rem] bg-white p-5 text-slate-900 sm:p-7">
                 <div className="flex items-center justify-between gap-4">
                   <div>
@@ -68,13 +68,13 @@ function Home() {
                   </div>
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-2xl">🎓</div>
                 </div>
-                <div className="mt-7 rounded-2xl bg-slate-950 p-5 text-white">
-                  <p className="text-xs font-semibold text-indigo-200">PREPARATION MINDSET</p>
+                <div className="mt-7 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-5 text-white">
+                  <p className="text-xs font-semibold text-indigo-100">PREPARATION MINDSET</p>
                   <p className="mt-5 text-2xl font-extrabold leading-snug sm:text-3xl">Small steps today.<br />Stronger results tomorrow.</p>
                   <div className="mt-6 flex items-center gap-2">
                     <span className="h-1.5 flex-1 rounded-full bg-indigo-400" />
                     <span className="h-1.5 flex-1 rounded-full bg-cyan-300" />
-                    <span className="h-1.5 flex-1 rounded-full bg-slate-700" />
+                    <span className="h-1.5 flex-1 rounded-full bg-indigo-300/50" />
                     <span className="h-1.5 flex-1 rounded-full bg-slate-700" />
                   </div>
                 </div>
@@ -131,6 +131,21 @@ function Home() {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="bg-white py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:px-10">
+          <div className="overflow-hidden rounded-3xl shadow-lg">
+            <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1200&q=85" alt="Students learning together" className="h-72 w-full object-cover sm:h-96" />
+          </div>
+          <div>
+            <p className="text-xs font-extrabold tracking-[0.2em] text-indigo-600">MEET YOUR AI STUDY PARTNER</p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">Every doubt deserves an explanation.</h2>
+            <p className="mt-5 leading-8 text-slate-600">Ask questions about school, college subjects, homework, concepts and competitive exams. Learn in Hindi, Hinglish or English with simple step-by-step explanations.</p>
+            <Link to="/ai-tutor" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-4 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700">Explore AI Tutor <span>→</span></Link>
+            <p className="mt-3 text-xs text-slate-500">Sign in to start your personal AI learning conversation.</p>
+          </div>
         </div>
       </section>
 
