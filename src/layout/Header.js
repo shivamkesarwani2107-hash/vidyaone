@@ -56,6 +56,24 @@ function Header() {
           {isLoggedIn ? (
             <>
               <NavLink
+                to="/dashboard"
+                className={({ isActive }) =>
+                  `rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+                    isActive ? "bg-indigo-50 text-indigo-700" : "text-slate-700 hover:bg-slate-100"
+                  }`}
+              >
+                Dashboard
+              </NavLink>
+              <NavLink
+                to="/ai-tutor"
+                className={({ isActive }) =>
+                  `rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+                    isActive ? "bg-indigo-50 text-indigo-700" : "text-indigo-700 hover:bg-indigo-50"
+                  }`}
+              >
+                ✨ AI Tutor
+              </NavLink>
+              <NavLink
                 to="/profile"
                 className={({ isActive }) =>
                   `rounded-xl px-4 py-2.5 text-sm font-bold transition ${
@@ -108,6 +126,8 @@ function Header() {
             <div className="mt-2 grid grid-cols-2 gap-3 border-t border-slate-100 pt-4">
               {isLoggedIn ? (
                 <>
+                  <Link to="/dashboard" onClick={closeMenu} className="rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-bold text-slate-700">Dashboard</Link>
+                  <Link to="/ai-tutor" onClick={closeMenu} className="rounded-xl bg-indigo-600 px-4 py-3 text-center text-sm font-bold text-white">✨ AI Tutor</Link>
                   <Link to="/profile" onClick={closeMenu} className="rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-bold text-slate-700">My Profile</Link>
                   <button type="button" onClick={handleLogout} className="rounded-xl bg-slate-900 px-4 py-3 text-center text-sm font-bold text-white hover:bg-rose-600">Logout</button>
                 </>
