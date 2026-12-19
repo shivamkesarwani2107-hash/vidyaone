@@ -173,13 +173,13 @@ function Home() {
 
       <section className="bg-indigo-50 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="rounded-[2rem] bg-gradient-to-r from-indigo-700 via-indigo-700 to-slate-900 px-6 py-12 text-center text-white shadow-xl sm:px-12 sm:py-16">
-            <p className="text-xs font-extrabold tracking-[0.22em] text-indigo-200">YOUR NEXT CHAPTER STARTS HERE</p>
-            <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{page.closingTitle || "One focused decision can change your direction."}</h2>
-            <p className="mx-auto mt-4 max-w-2xl leading-7 text-indigo-100">{page.closingDescription || "Explore the available learning paths and take the first step towards your goal."}</p>
+          <div className="rounded-[2rem] border border-indigo-100 bg-white px-6 py-12 text-center text-slate-900 shadow-sm sm:px-12 sm:py-16">
+            <p className="text-xs font-extrabold tracking-[0.22em] text-indigo-600">YOUR NEXT CHAPTER STARTS HERE</p>
+            <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">{page.closingTitle || "One focused decision can change your direction."}</h2>
+            <p className="mx-auto mt-4 max-w-2xl leading-7 text-slate-600">{page.closingDescription || "Explore the available learning paths and take the first step towards your goal."}</p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link to="/courses" className="rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-indigo-800 hover:bg-indigo-50">Explore courses</Link>
-              <Link to="/join-now" className="rounded-xl border border-white/30 px-6 py-3.5 text-sm font-extrabold text-white hover:bg-white/10">Join VidyaOne</Link>
+              <Link to="/join-now" className="rounded-xl border border-indigo-200 px-6 py-3.5 text-sm font-extrabold text-indigo-700 hover:bg-indigo-50">Join VidyaOne</Link>
             </div>
           </div>
         </div>
