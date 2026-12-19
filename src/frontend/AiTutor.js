@@ -32,8 +32,8 @@ function AiTutor() {
     setQuestion("");
     setError("");
     setAsking(true);
-    const nextMessages = [...messages, { role: "user", content: text }];
-    setMessages(nextMessages);
+    const conversationHistory = messages.slice(-10).map(({ role, content }) => ({ role, content }));
+    setMessages((current) => [...current, { role: "user", content: text }]);
 
     try {
       const data = await apiRequest("/ai/chat", {
@@ -44,7 +44,7 @@ function AiTutor() {
           subject,
           exam,
           level,
-          history: history.slice(-10),
+          history: conversationHistory,
         },
       });
       setMessages((current) => [...current, { role: "assistant", content: data.answer || "I couldn't generate an answer. Please try again." }]);
