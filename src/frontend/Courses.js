@@ -30,7 +30,14 @@ function Courses() {
           <p className="mt-5 max-w-2xl leading-7 text-slate-300">Explore preparation programmes published by the VidyaOne team.</p>
           <form onSubmit={handleSearch} className="mt-8 flex max-w-xl items-center rounded-xl bg-white p-2">
             <span className="px-3 text-xl text-slate-400" aria-hidden="true">⌕</span>
-            <input type="search" placeholder="Search courses or exam categories..." value={searchInput} onChange={(event) => setSearchInput(event.target.value)} className="w-full min-w-0 px-2 py-2 text-slate-900 outline-none" />
+            <input
+              type="search"
+              aria-label="Search courses or exam categories"
+              placeholder="Search courses or exam categories..."
+              value={searchInput}
+              onChange={(event) => setSearchInput(event.target.value)}
+              className="w-full min-w-0 px-2 py-2 text-slate-900 outline-none"
+            />
             <button type="submit" className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-bold text-white hover:bg-indigo-700">Search</button>
           </form>
         </div>
